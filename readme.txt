@@ -2,8 +2,6 @@ To view the page you can visit the url: https://devweb2024.cis.strath.ac.uk/~rgb
 
 Both the front end and back end run automatically on DEVWEB so no need to run anything 
 
-Great question — here’s a solid list of prerequisite systems you should include in your `README.md` for your voting and polling system.
-
 Prerequisite Systems
 
 Before running this project, ensure you have the following installed:
