@@ -1,0 +1,35 @@
+<div class="header">
+    <div class="title-logo">
+      <img src="assets/StrathElect.png" alt="Strathclyde Logo" />
+      <h2>Welcome to StrathElect!</h2>
+    </div>
+  </div>
+  
+  
+  <div class="onboarding-container student-onboarding">
+    <h4>Before we start, please enter your details:</h4>
+  
+    <!-- Year Group Selection -->
+    <div class="form-group">
+      <label for="year">Select Your Year Group:</label>
+      <select id="year" (change)="onYearChange($event)">
+        <option *ngFor="let year of availableYears" [value]="year">Year {{ year }}</option>
+      </select>
+    </div>
+  
+    <!-- Class Selection -->
+    <div class="class-selection-container" *ngIf="filteredClasses.length > 0">
+      <label>Select Your Classes:</label>
+      <div class="class-selection">
+        <label *ngFor="let classItem of filteredClasses">
+          <input type="checkbox" [value]="classItem.ClassID" 
+                 (change)="toggleClassSelection(classItem.ClassID, $event)" />
+          {{ classItem.Class_name }}
+        </label>
+      </div>
+    </div>
+  
+    <!-- Submit Button -->
+    <button (click)="submitOnboarding()">Submit</button>
+  </div>
+  

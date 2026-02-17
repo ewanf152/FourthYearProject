@@ -1,0 +1,209 @@
+/* 
+   RESULTS PAGE
+ */
+
+.view-results-container {
+  width: 90%;
+  max-width: 800px;
+  margin: 2.5rem auto;
+  padding: 2rem;
+  background: #ffffff;
+  border-left: 4px solid #1e90ff;
+  border-right: 4px solid #1e90ff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  animation: fadeIn 0.3s ease-in-out;
+  text-align: center;
+}
+
+/* 
+   Header
+ */
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #e2e8f0;
+  margin-bottom: 1.5rem;
+}
+
+.results-header h1 {
+  font-size: 1.75rem;
+  color: #1a2a4f;
+  margin: 0;
+  font-weight: 700;
+}
+
+.logo {
+  width: auto;
+  height: 60px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+/* 
+   Poll Info
+ */
+.poll-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #1a2a4f;
+  margin: 1rem 0 0.5rem;
+}
+
+.poll-description {
+  font-size: 1rem;
+  color: #3e4a5a;
+  font-style: italic;
+  margin-bottom: 1.5rem;
+}
+
+/* 
+   Winner Display
+ */
+.winner-container {
+  background: #f0f7ff;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  margin-bottom: 1.5rem;
+  transition: transform 0.2s ease-in-out;
+}
+
+.winner-container:hover {
+  transform: scale(1.02);
+}
+
+.winner-name {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #1a2a4f;
+  margin: 0.5rem 0;
+}
+
+.winner-percentage {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #0078d4;
+}
+
+/* 
+   Top 2 Results
+ */
+.results-display {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.results-display .winner-container {
+  flex: 1;
+  min-width: 250px;
+}
+
+/* 
+   Bar Chart
+ */
+.chart-container {
+  margin-top: 2rem;
+}
+
+.chart-container h2 {
+  font-size: 1.3rem;
+  color: #1a2a4f;
+  margin-bottom: 1rem;
+}
+
+.chart-wrapper {
+  width: 100%;
+  max-width: 600px;
+  height: 400px;
+  margin: 0 auto;
+  background: #f9fbfd;
+  border-radius: 10px;
+  padding: 1rem;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.08);
+}
+
+canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* 
+   Buttons
+ */
+.back-btn {
+  margin-top: 2rem;
+  padding: 0.75rem 1.5rem;
+  background: #005bb5;
+  color: white;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.back-btn:hover {
+  background-color: #004a99;
+  transform: scale(1.05);
+}
+
+.back-btn:active {
+  transform: scale(0.98);
+}
+
+/* 
+   Animations
+ */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 
+   Responsive
+ */
+@media (max-width: 768px) {
+  .view-results-container {
+    width: 94%;
+    padding: 1.5rem;
+  }
+
+  .results-header {
+    flex-direction: row;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .results-header h1 {
+    font-size: 1.4rem;
+  }
+
+  .results-display {
+    flex-direction: column;
+  }
+
+  .chart-wrapper {
+    height: 300px;
+    padding: 0.75rem;
+  }
+
+  .winner-name {
+    font-size: 1.1rem;
+  }
+
+  .winner-percentage {
+    font-size: 0.95rem;
+  }
+}

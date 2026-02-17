@@ -1,0 +1,307 @@
+/* 
+   GLOBAL
+ */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f5f8fc;
+  color: #1a2a4f;
+}
+
+/* 
+   HEADER
+ */
+.header {
+  background-color: #3973ac;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-radius: 12px 12px 0 0;
+}
+
+.header h1 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.logo img {
+  height: 45px;
+}
+
+/* 
+   CONTAINER
+ */
+.poll-creation-container {
+  width: 90%;
+  max-width: 1000px;
+  margin: 30px auto;
+  background-color: #ffffff;
+  padding: 2rem;
+  border-left: 4px solid #1e90ff;
+  border-right: 4px solid #1e90ff;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* 
+   FORM
+ */
+.poll-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  margin-bottom: 1.2rem;
+}
+
+label {
+  font-weight: 600;
+  font-size: 1rem;
+  display: block;
+  margin-bottom: 0.4rem;
+  color: #1a2a4f;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="time"],
+select {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-family: inherit;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #1e90ff;
+  box-shadow: 0 0 4px rgba(30, 144, 255, 0.3);
+}
+
+/* Error Message */
+.error-message {
+  color: #d93025;
+  font-weight: 500;
+  font-size: 0.9rem;
+  margin-top: 5px;
+}
+
+/* 
+   DATE & TIME
+ */
+.date-time-container {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.date-time-column {
+  flex: 1;
+  min-width: 250px;
+}
+
+/* 
+   RADIO BUTTONS
+ */
+.results-type {
+  font-size: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.radio-group label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.95rem;
+}
+
+/* 
+   YEAR + CLASS
+ */
+.year-class-container {
+  background-color: #ffffff;
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid #d3eaff;
+  box-shadow: 0 2px 4px rgba(30, 144, 255, 0.05);
+}
+
+.year-selection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.year-label,
+.class-label {
+  font-size: 1.1rem;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+.year-checkboxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.checkbox-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.checkbox-container input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+}
+
+/* Class Selection */
+.class-selection-container {
+  width: 100%;
+  max-height: 220px;
+  overflow-y: auto;
+  background: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 0.75rem;
+  margin-top: 1rem;
+}
+
+.class-selection {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.5rem;
+}
+
+/* 
+   BUTTONS
+ */
+.button-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+button,
+.add-option,
+.submit-btn,
+.back-btn {
+  font-size: 1rem;
+  padding: 0.6rem 1.2rem;
+  font-weight: 600;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+button:hover,
+.add-option:hover,
+.submit-btn:hover,
+.back-btn:hover {
+  transform: translateY(-1px);
+}
+
+/* Submit */
+.submit-btn {
+  background-color: #005bb5;
+  color: white;
+}
+
+.submit-btn:hover {
+  background-color: #004a99;
+}
+
+/* Back */
+.back-btn {
+  background-color: #6c757d;
+  color: white;
+}
+
+.back-btn:hover {
+  background-color: #5a6268;
+}
+
+/* Add Option */
+.add-option {
+  background-color: #28a745;
+  color: white;
+  margin-top: 0.5rem;
+}
+
+.add-option:hover {
+  background-color: #218838;
+}
+
+/* Remove Option (inline) */
+.form-group button[type="button"] {
+  background-color: #ff5c5c;
+  color: white;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.8rem;
+  border-radius: 6px;
+  font-weight: bold;
+  margin-left: 0.5rem;
+}
+
+.form-group button[type="button"]:hover {
+  background-color: #d63031;
+}
+
+/* 
+   SUCCESS
+ */
+.success-message {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-top: 50px;
+  padding: 20px;
+  border-radius: 8px;
+  background: #d3eaff;
+  color: #004080;
+  border-left: 6px solid #1e90ff;
+  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* 
+   RESPONSIVE
+ */
+@media (max-width: 768px) {
+  .date-time-container {
+    flex-direction: column;
+  }
+
+  .class-selection {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+
+  button,
+  .add-option {
+    width: 100%;
+  }
+}

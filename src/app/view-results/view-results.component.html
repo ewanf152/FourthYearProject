@@ -1,0 +1,45 @@
+<div class="view-results-container">
+  <div class="results-header">
+    <h1>Poll Results</h1>
+    <img src="assets/StrathElect.png" alt="Logo" class="logo" />
+  </div>
+
+  <!--  Poll Title -->
+  <p class="poll-title">{{ pollTitle }}</p>
+
+  <!--  Poll Description (New) -->
+  <p class="poll-description">{{ pollDescription }}</p>
+
+  <!-- Show only the top 1 winner -->
+  <div *ngIf="resultsType === 'top1' && options.length > 0">
+    <h2>Winner</h2>
+    <div class="winner-container">
+      <h3>🥇 1st Place</h3>
+      <p class="winner-name">{{ options[0]?.OptionText }}</p>
+      <p class="winner-percentage">{{ options[0]?.VoteCount }} votes</p>
+    </div>
+  </div>
+
+  <!-- Show only the top 2 winners -->
+  <div *ngIf="resultsType === 'top2' && options.length > 1">
+    <h2>Top 2 Winners</h2>
+    <div class="results-display">
+      <div class="winner-container" *ngFor="let option of options; let i = index">
+        <h3>🥇 {{ i + 1 }}{{ i === 0 ? 'st' : 'nd' }} Place</h3>
+        <p class="winner-name">{{ option.OptionText }}</p>
+        <p class="winner-percentage">{{ option.VoteCount }} votes</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bar Chart Section -->
+  <div *ngIf="resultsType === 'barChart'" class="chart-container">
+    <h2>Vote Breakdown</h2>
+    <div class="chart-wrapper">
+      <canvas #resultsChart></canvas>
+    </div>
+  </div>
+
+  <!-- Back Button -->
+  <button class="back-btn" (click)="goBack()">Back</button>
+</div>

@@ -1,0 +1,54 @@
+<header class="header">
+  <div class="logo">
+    <img src="assets/StrathElect.png" alt="Strathclyde Logo" />
+  </div>
+
+  <h1>StrathElect: Undergraduate Voting & Polling System</h1>
+
+  <!--  User Info + Logout -->
+  <div class="user-info">
+      <div class="user-meta">
+        <div *ngIf="userName" class="user-name">Welcome, {{ userName }}</div>
+        <div *ngIf="userRole" class="user-role">Role: {{ userRole }}</div>
+      </div>
+      <button class="logout-button" (click)="logout()">Logout</button>
+    </div>
+  
+  </header>
+
+<main>
+  <h2>Available Polls</h2>
+
+  <div class="poll-list" *ngIf="polls.length > 0; else noPolls">
+    <div *ngFor="let poll of polls" class="poll-item">
+        <div class="poll-title">{{ poll.title }}</div>
+        
+        <!-- Compact metadata line -->
+        <div class="poll-details">
+          <span>By {{ poll.createdByName }}</span>
+          <span>Opens: {{ poll.openDate | date: 'dd/MM/yyyy' }} {{ poll.startTime }}</span>
+          <span>Closes: {{ poll.closeDate | date: 'dd/MM/yyyy' }} {{ poll.closeTime }}</span>
+
+        </div>
+      
+        <div class="poll-buttons">
+          <div *ngIf="isPollUpcoming(poll)" class="upcoming-box">Upcoming</div>
+      
+          <button *ngIf="isPollActive(poll)" class="vote-button" (click)="vote(poll.id)">Vote Here</button>
+          <button *ngIf="!isPollActive(poll) && !isPollUpcoming(poll)" class="results-button" (click)="results(poll.id)">View Results</button>
+          <button *ngIf="(isPollUpcoming(poll) || isPollActive(poll)) && poll.userID === currentUserId" class="amend-button" (click)="amendPoll(poll.id)">Amend</button>
+          <button *ngIf="canDeletePoll(poll)" class="delete-button" (click)="deletePoll(poll.id)">Delete</button>
+        </div>
+      </div>
+      </div>
+
+
+  
+  <ng-template #noPolls>
+    <p>No polls available.</p>
+  </ng-template>
+
+  <div class="admin-section" *ngIf="canCreatePoll()">
+    <button class="create-poll" (click)="createPoll()">Create Poll</button>
+  </div>
+</main>

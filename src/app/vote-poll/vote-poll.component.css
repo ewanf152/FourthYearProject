@@ -1,0 +1,163 @@
+/* 
+   VOTE POLL PAGE
+ */
+
+.vote-poll-container {
+  width: 90%;
+  max-width: 800px;
+  margin: 2.5rem auto;
+  padding: 2rem;
+  background: #ffffff;
+  border-left: 4px solid #1e90ff;
+  border-right: 4px solid #1e90ff;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Poll Header */
+.poll-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.poll-header h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #1a2a4f;
+  margin: 0;
+  text-align: center;
+}
+
+.logo {
+  width: auto;
+  height: 60px;
+  border-radius: 6px;
+}
+
+/* Poll Description */
+.poll-question {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #3e4a5a;
+  text-align: center;
+  margin: 1rem 0 2rem;
+}
+
+/* Poll Option Styling */
+.poll-option {
+  background: #f8fbff;
+  border: 2px solid #dbe7f6;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.poll-option:hover {
+  background: #e6f0ff;
+  border-color: #1e90ff;
+}
+
+.poll-option input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #1e90ff;
+}
+
+/* Button Group */
+.button-group {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+.submit-btn, .back-btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 150px;
+}
+
+.submit-btn {
+  background-color: #005bb5;
+  color: white;
+}
+
+.submit-btn:hover {
+  background-color: #004a99;
+}
+
+.back-btn {
+  background-color: #6c757d;
+  color: white;
+}
+
+.back-btn:hover {
+  background-color: #5a6268;
+}
+
+/* Feedback Messages */
+.error-message {
+  color: #d00000;
+  font-weight: 600;
+  text-align: center;
+  margin-top: 1.5rem;
+}
+
+.confirmation-message {
+  color: #1a7f46;
+  font-weight: 600;
+  text-align: center;
+  font-size: 1.1rem;
+  margin-top: 1rem;
+}
+
+/* 
+   RESPONSIVE
+ */
+@media (max-width: 768px) {
+  .vote-poll-container {
+    width: 94%;
+    padding: 1.5rem;
+  }
+
+  .poll-header {
+    flex-direction: row;
+    gap: 0.75rem;
+  }
+
+  .poll-header h1 {
+    font-size: 1.4rem;
+  }
+
+  .logo {
+    width: 50px;
+    height: 50px;
+  }
+
+  .poll-question {
+    font-size: 1rem;
+  }
+
+  .button-group {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .submit-btn, .back-btn {
+    width: 100%;
+  }
+}

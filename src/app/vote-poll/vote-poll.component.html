@@ -1,0 +1,49 @@
+<div class="vote-poll-container">
+  <div class="poll-header">
+    <h1>{{ pollQuestion }}</h1> <!--  Poll title goes here -->
+    <img src="assets/StrathElect.png" alt="Strathclyde Logo" class="logo" />
+  </div>
+
+  <!--  Display poll description if available, otherwise fallback to poll title -->
+  <p class="poll-question">{{ pollDescription || pollQuestion }}</p>
+
+  <!-- Show loading message while fetching data -->
+  <p *ngIf="isLoading">Loading poll...</p>
+
+  <!-- Show error message if API fails -->
+  <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p>
+
+  <!-- Show poll options if user hasn't voted -->
+  <form *ngIf="!isLoading && (options?.length ?? 0) > 0 && !voteSubmitted; else alreadyVoted" (ngSubmit)="handleSubmit($event)">
+    <div class="poll-option" *ngFor="let option of options" (click)="selectedOptionId = option.OptionID">
+      <input 
+        type="radio" 
+        [id]="'option' + option.OptionID" 
+        name="poll" 
+        [value]="option.OptionID"
+        [(ngModel)]="selectedOptionId"
+        required 
+      />
+      <label [for]="'option' + option.OptionID">{{ option.OptionText }}</label>
+    </div>
+    
+
+    <div class="button-group">
+      <button type="submit" class="submit-btn">Submit Vote</button>
+      <button type="button" class="back-btn" (click)="goBack()">Back</button>
+    </div>
+  </form>
+
+  <!-- Message if the user has already voted -->
+  <p *ngIf="errorMessage" class="error-message">
+    ⚠️ {{ errorMessage }}
+  </p>
+  
+  <ng-template #alreadyVoted>
+    <p class="confirmation-message"> Thank you for your vote! All votes are placesd anonymously.</p>
+
+    <div class="button-group">
+      <button type="button" class="back-btn" (click)="goBack()">Back</button>
+    </div>
+  </ng-template>
+</div>

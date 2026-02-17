@@ -1,0 +1,155 @@
+<div class="poll-creation-container">
+  <div class="header">
+    <h1>Create Poll</h1>
+    <div class="logo">
+      <img src="assets/StrathElect.png" alt="Strathclyde Logo" />
+    </div>
+  </div>
+
+  <div *ngIf="pollSubmitted" class="success-message">
+    <h2>{{ successMessage }}</h2>
+  </div>
+
+  <div *ngIf="!pollSubmitted" class="poll-form">
+
+    <p>Please complete the form below to create your poll:</p>
+
+    <form [formGroup]="pollForm" (ngSubmit)="submitPoll()">
+      
+      <!-- Poll Title -->
+      <div class="form-group">
+        <label for="title">Poll Title:</label>
+        <input type="text" id="title" formControlName="title" 
+               [ngClass]="{'is-invalid': pollForm.get('title')?.invalid && pollForm.get('title')?.touched}" />
+        <div *ngIf="pollForm.get('title')?.invalid && pollForm.get('title')?.touched" class="error-message">
+          Title is required.
+        </div>
+      </div>
+
+      <!-- Poll Description -->
+      <div class="form-group">
+        <label for="description">Poll Description:</label>
+        <input type="text" id="description" formControlName="description" />
+        <div *ngIf="pollForm.get('description')?.invalid && pollForm.get('description')?.touched" class="error-message">
+          Description is required.
+        </div>
+        
+      </div>
+
+      <!-- Options Section -->
+      <div class="add-option-container">
+        <div formArrayName="optionArray">
+          <div *ngFor="let option of optionArray.controls; let i = index" [formGroupName]="i" class="form-group">
+            <label for="option{{i}}">Option {{i + 1}}:</label>
+            <input type="text" id="option{{i}}" formControlName="optionText"
+                   [ngClass]="{'is-invalid': option.get('optionText')?.invalid && option.get('optionText')?.touched}" />
+            <button type="button" (click)="removeOption(i)" *ngIf="optionArray.length > 2">Remove</button>
+            <div *ngIf="option.get('optionText')?.invalid && option.get('optionText')?.touched" class="error-message">
+              Option text is required.
+            </div>
+          </div>
+        </div>
+        <button type="button" class="add-option" (click)="addOption()">+ Add Option</button>
+        <div *ngIf="optionArray.length < 2" class="error-message">
+          A poll must have at least two options.
+        </div>
+      </div>
+
+      <div class="form-row">
+
+<div class="date-time-container">
+  <!-- Left Column: Start Date & Time -->
+  <div class="date-time-column">
+    <label for="startDate">Start Date:</label>
+    <input type="date" id="startDate" formControlName="startDate" />
+    <div *ngIf="pollForm.get('startDate')?.invalid && pollForm.get('startDate')?.touched" class="error-message">
+      Start date is required.
+    </div>
+
+    <label for="startTime">Start Time:</label>
+    <input type="time" id="startTime" formControlName="startTime" />
+    <div *ngIf="pollForm.get('startTime')?.invalid && pollForm.get('startTime')?.touched" class="error-message">
+      Start time is required.
+    </div>
+  </div>
+
+  <!-- Right Column: End Date & Time -->
+  <div class="date-time-column">
+    <label for="endDate">End Date:</label>
+    <input type="date" id="endDate" formControlName="endDate" />
+    <div *ngIf="pollForm.get('endDate')?.invalid && pollForm.get('endDate')?.touched" class="error-message">
+      End date is required.
+    </div>
+
+    <label for="endTime">End Time:</label>
+    <input type="time" id="endTime" formControlName="endTime" />
+    <div *ngIf="pollForm.get('endTime')?.invalid && pollForm.get('endTime')?.touched" class="error-message">
+      End time is required.
+    </div>
+  </div>
+</div>
+
+  <!-- Results Type -->
+  <div class="results-type">
+    <label>How would you like the results displayed?</label>
+    <div class="radio-group">
+      <label>
+        <input type="radio" id="barChart" name="displayType" value="barChart" formControlName="displayType" />
+        Bar Chart
+      </label>
+      <label>
+        <input type="radio" id="top1" name="displayType" value="top1" formControlName="displayType" />
+        Top 1 Winner
+      </label>
+      <label>
+        <input type="radio" id="top2" name="displayType" value="top2" formControlName="displayType" />
+        Top 2 Winners
+      </label>
+    </div>
+  </div>
+</div>
+
+<div class="year-class-container">
+  <!-- Year Selection -->
+  <div class="year-selection">
+    <label class="year-label">Year:</label>
+
+    <label class="checkbox-container">
+      <input type="checkbox" (change)="onYearChange('all', $event)" [checked]="allYearsSelected" />
+      <span>All Years</span>
+    </label>
+
+    <div class="year-checkboxes">
+      <label *ngFor="let year of availableYears" class="checkbox-container">
+        <input type="checkbox" (change)="onYearChange(year, $event)" [value]="year" [checked]="selectedYears.has(year)" />
+        <span>Year {{ year }}</span>
+      </label>
+      <div *ngIf="pollForm.get('year')?.invalid && pollForm.get('year')?.touched" class="error-message">
+        At least one year must be selected.
+      </div>
+      
+    </div>
+  </div>
+
+  <!-- Class Selection  -->
+  <div class="class-selection-container" *ngIf="filteredClasses.length > 0">
+    <label class="class-label">Select Classes:</label>
+    
+    <div class="class-selection">
+      <label *ngFor="let classItem of filteredClasses" class="checkbox-container">
+        <input type="checkbox" (change)="toggleClassSelection(classItem.ClassID, $event)"
+               [checked]="selectedClasses.has(classItem.ClassID)" />
+        <span>{{ classItem.Class_name }}</span>
+      </label>
+      <div *ngIf="pollForm.get('class')?.invalid && pollForm.get('class')?.touched" class="error-message">
+        At least one class must be selected.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Submit & Back Buttons  -->
+<div class="button-container">
+  <button type="submit" class="submit-btn">Create Poll</button>
+  <button type="button" class="back-btn" (click)="goBack()">Back</button>
+</div>

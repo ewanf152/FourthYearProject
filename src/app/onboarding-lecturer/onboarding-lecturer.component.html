@@ -1,0 +1,24 @@
+<div class="header">
+    <div class="title-logo">
+      <img src="assets/StrathElect.png" alt="Strathclyde Logo" />
+      <h2>Welcome to StrathElect!</h2>
+    </div>
+  </div>
+  
+  
+  <!--  Lecturer Onboarding Form -->
+  <div class="onboarding-container lecturer-onboarding">
+    <h4>Before we start, select the classes you want to follow:</h4>
+  
+    <div class="class-selection">
+      <label *ngFor="let classItem of allClasses">
+        <input type="checkbox" [value]="classItem.ClassID" 
+               (change)="toggleClassSelection(classItem.ClassID, $event)" />
+        {{ classItem.Class_name }}
+      </label>
+    </div>
+  
+    <!-- Submit Button -->
+    <button (click)="submitOnboarding()">Submit</button>
+  </div>
+  

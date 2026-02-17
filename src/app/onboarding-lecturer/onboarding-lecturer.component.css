@@ -1,0 +1,148 @@
+/* 
+   Global Style
+ */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f5faff;
+    margin: 0;
+    padding: 0;
+    color: #1a2a4f;
+  }
+  
+  /* 
+     Header
+   */
+
+.title-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 30px;
+  }
+  
+  .title-logo img {
+    height: 55px;
+    width: auto;
+    border-radius: 6px;
+  }
+  
+  .title-logo h2 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #003366;
+    margin: 0;
+  }
+  
+  
+  /* 
+     Onboarding Container
+   */
+  .onboarding-container {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    padding: 2rem;
+    max-width: 600px;
+    margin: 1.5rem auto;
+    animation: fadeIn 0.4s ease-in-out;
+    text-align: left;
+  }
+  
+  /* 
+     Section Title
+   */
+  .lecturer-onboarding h4 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #003366;
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+  
+  /* 
+     Class Selection Box
+   */
+  .class-selection {
+    background: #eef5ff;
+    border-left: 4px solid #0078D4;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.05);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .class-selection label {
+    display: flex;
+    align-items: center;
+    font-size: 1rem;
+    color: #003366;
+    gap: 0.5rem;
+  }
+  
+  .class-selection input[type="checkbox"] {
+    transform: scale(1.2);
+    accent-color: #0078d4;
+  }
+  
+  /* 
+     Button
+   */
+  button {
+    width: 100%;
+    background-color: #0078D4;
+    color: white;
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+  }
+  
+  button:hover {
+    background-color: #005a9e;
+    transform: scale(1.03);
+  }
+  
+  button:active {
+    transform: scale(0.98);
+  }
+  
+  /* 
+     Fade-in Animation
+   */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* 
+     Responsive
+   */
+  @media (max-width: 600px) {
+    .onboarding-container {
+      width: 90%;
+      padding: 1.5rem;
+    }
+  
+    .class-selection {
+      grid-template-columns: 1fr;
+    }
+  
+    .logo img {
+      width: 140px;
+    }
+  }
+  
