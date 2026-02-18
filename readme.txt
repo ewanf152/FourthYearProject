@@ -1,87 +1,96 @@
-University Voting & Polling System
+University Voting and Polling System
+Fourth Year Honours Dissertation Project – BSc Computer Science
 
-Fourth Year Honours Project for BSc Computer Science
+Overview
 
-This repository contains my fourth-year dissertation project: a full-stack university voting and polling system built using Angular, Node.js/Express, and MySQL.
+This repository contains my fourth-year honours dissertation project: a full-stack university voting and polling system designed to support secure, time-restricted digital voting within an academic environment.
 
-Live Demo Notice
-This project was originally deployed on the University of Strathclyde DEVWEB server. The server is no longer active, so the live link is no longer accessible.
+The system was originally deployed on the University of Strathclyde DEVWEB infrastructure as part of the final project submission.
 
-The original deployment URL was:
-[https://devweb2024.cis.strath.ac.uk/~rgb21167/dist/voting-and-polling/browser/](https://devweb2024.cis.strath.ac.uk/~rgb21167/dist/voting-and-polling/browser/)
+The application demonstrates full-stack development, authentication integration, database design, REST API construction, and frontend state management using Angular.
 
-As the system was hosted on the university’s internal DEVWEB environment, both the frontend and backend were configured to run automatically on that server. No manual setup was required in the deployed version.
+Key Features
 
-Screenshots of the application in use have been included in this repository to demonstrate functionality and UI design.
-
-
-Project Overview
-
-The system was designed to allow:
-
-* Secure user authentication (via Microsoft OAuth in production)
-* Creation and management of polls
-* Vote submission and tracking
-* Date/time-controlled poll availability
-* Administrative editing and amendment of polls
-* Persistent data storage using MySQL
-
-The frontend was developed using Angular (standalone components), and the backend was built using Node.js with Express. Data was stored in a MySQL database and managed using PhpMyAdmin during development.
+* Secure user authentication using Microsoft OAuth
+* Role-based access control (standard users and administrators)
+* Poll creation and amendment functionality
+* Date and time-controlled poll availability
+* Vote submission and automatic result aggregation
+* RESTful API architecture
+* Persistent data storage with MySQL
+* Structured separation of frontend and backend logic
 
 Technology Stack
 
-Frontend
+Frontend:
 
-* Angular (v16+)
+* Angular (Standalone Component Architecture)
 * TypeScript
-* HTML / CSS
+* HTML5 / CSS3
+* Angular Router
 
-Backend
+Backend:
 
-* Node.js (v18+)
+* Node.js
 * Express.js
+* REST API design principles
 
-Database
+Database:
 
-* MySQL (v8+)
-* PhpMyAdmin (development management tool)
+* MySQL
+* Relational schema design
+* SQL date and time formatting and validation
 
-Authentication
+Authentication:
 
-Microsoft OAuth (used in production deployment)
+* Microsoft OAuth integration (used in production deployment)
 
+System Architecture
 
-Prerequisite Systems (For Local Setup)
+The application follows a three-tier architecture:
 
-If running locally, ensure the following are installed:
+1. Presentation Layer (Angular Frontend)
+   Handles routing, UI rendering, and client-side validation.
+   Communicates with the backend via HTTP services.
 
-* Node.js (v18.x or later)
-  Used to run the Express backend API.
+2. Application Layer (Node.js / Express API)
+   Manages business logic.
+   Validates poll timing rules.
+   Handles authentication and session management.
 
-* npm (included with Node.js)
-  Used for dependency management.
+3. Data Layer (MySQL)
+   Stores user accounts.
+   Stores poll metadata.
+   Stores vote submissions.
+   Enforces relational integrity.
 
-* Angular CLI (v16 or later)
-  Required to build and serve the Angular frontend.
-  Install globally:
+Notable Technical Challenges
 
-  npm install -g @angular/cli
+* Implementing secure OAuth authentication within a university-hosted environment
+* Managing poll availability using date and time comparisons
+* Handling amendment of existing polls with correct formatting of SQL DATE fields
+* Designing a relational schema to prevent duplicate voting
+* Separating concerns between frontend state management and backend validation
 
-* MySQL Server (v8 or later)
-  Required to store poll, user, and vote data.
+Project Context
 
-* PhpMyAdmin
-  Optional, but useful for managing the MySQL database through a web interface.
+This project was developed as part of my final year dissertation and deployed within a university-hosted environment.
 
-* Microsoft Account
-  Required for authentication when Microsoft OAuth is enabled.
+The system was designed to simulate a real-world institutional voting platform with secure login, administrative controls, and structured data storage.
 
-Deployment Notes
+Skills Demonstrated
 
-This system was originally configured to run within the University of Strathclyde DEVWEB hosting environment. As this environment is no longer active, the application cannot be accessed via the original hosted URL.
+* Full-stack application development
+* REST API design
+* Authentication integration
+* SQL database schema design
+* Frontend state management
+* Form validation and date handling
+* Debugging cross-layer issues between Angular, Express, and MySQL
+* Deployment within hosted server environments
 
-To demonstrate the project:
+Repository Structure
 
-* Source code is fully available in this repository.
-* Screenshots are provided to showcase UI and functionality.
-* Database structure and API logic can be reviewed within the backend folder.
+/frontend   Angular application
+/backend    Express API
+/database   SQL schema and configuration (if included)
